@@ -1,0 +1,67 @@
+{
+  "name": "TaskMate Agent",
+  "version": "1.0.0",
+  "runtime": "python",
+  "python_version": "3.12+",
+  "entrypoint": "agent/main.py",
+  "protocol": "json_stdin_stdout",
+  "description": "A tiny deterministic agent that communicates through JSON stdin/stdout.",
+  "dependencies": [],
+  "network_required": false,
+  "api_keys_required": false,
+  "environment_config_required": false,
+  "filesystem_access": false,
+  "subprocess_allowed": false,
+  "supported_actions": [
+    {
+      "name": "ping",
+      "description": "Test connectivity",
+      "request": {
+        "action": "ping"
+      },
+      "response": {
+        "ok": true,
+        "message": "pong"
+      }
+    },
+    {
+      "name": "echo",
+      "description": "Echo a message back",
+      "request": {
+        "action": "echo",
+        "message": "hello"
+      },
+      "response": {
+        "ok": true,
+        "message": "hello"
+      }
+    },
+    {
+      "name": "add",
+      "description": "Add two numbers",
+      "request": {
+        "action": "add",
+        "a": 5,
+        "b": 7
+      },
+      "response": {
+        "ok": true,
+        "result": 12
+      }
+    },
+    {
+      "name": "info",
+      "description": "Get agent information",
+      "request": {
+        "action": "info"
+      },
+      "response": {
+        "ok": true,
+        "name": "TaskMate Agent",
+        "runtime": "python",
+        "dependencies": false,
+        "network": false
+      }
+    }
+  ]
+}
